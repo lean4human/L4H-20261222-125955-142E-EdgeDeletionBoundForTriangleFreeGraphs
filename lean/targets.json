@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "40d27b8b32439d4938278ee599fbacde7adba098a13030187949d55c804ebffc",
-      "source": {
-        "revision": "585c3fa8e3df5d053302eba2e42edfd7cea6e74e",
-        "path": "README.md",
-        "sha256": "be856fe0ecfcbfa3ad23e8d5a93d8877667ea9f3f4d1c2b0754da9c83a113a2c",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Open Problem Garden 46824, sole sentence under Conjecture",
-        "prior_credit": "Paul Erdős proposed the conjecture. His 1971 question treats graphs whose order is divisible by five. Erdős, Faudree, Pach and Spencer discuss arbitrary orders in their 1988 paper. For sufficiently large graphs, Balogh, Clemen and Lidický establish the conjectured bound in two ranges of edge density and a weaker bound at all densities."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple undirected graph with $n$ vertices and no triangle. There is a set $F\\subseteq E(G)$ with $25|F|\\le n^2$ such that every cycle of $G-F$ has even length.",
@@ -35,7 +23,43 @@
           "title": "无三角形图中消去所有奇圈需要删多少条边",
           "value": "把五边形的每个顶点换成等大的独立集，并在相邻两组之间连上所有边，就能达到猜想中的界。同样多的顶点能否组成一张需要删更多边的无三角形图？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "All orders are allowed, including zero and those not divisible by five. An empty deletion set is allowed. For orders below five the bound forces the set to be empty.",
+        "correspondence": {
+          "conclusion": "After at most one twenty-fifth of the square of the order in edge deletions, all cycles have even length.",
+          "correspondence": "Multiplying the bound by twenty-five expresses it exactly in natural numbers. The walk is in the graph after deletion, so the condition tests precisely the cycles that survive.",
+          "definitions": "The graph has no clique on three vertices. The deletion set consists of distinct unordered pairs belonging to the original edge set. A cycle is a closed walk satisfying IsCycle.",
+          "hypotheses": "Delete all edges in $F$ and keep all vertices. An edge is an unordered pair and is counted once. A cycle is simple, with only its starting vertex repeated at the end.",
+          "reviewer": "site-review-967Ruz-ZiNVbjvFu9_GmW-N_-ol9eQlVJxq5lgQvStg",
+          "scope": "The complete Garden post has one conjecture and one bibliographic reference. No restriction on density or divisibility of the order is imposed.",
+          "source_statement": "Let $G$ be a finite simple undirected graph with $n$ vertices and no triangle. There is a set $F\\subseteq E(G)$ with $25|F|\\le n^2$ such that every cycle of $G-F$ has even length."
+        },
+        "dependencies": "Mathlib SimpleGraph.CliqueFree, Sym2, finite sets, SimpleGraph.deleteEdges, closed walks and Walk.IsCycle.",
+        "domains": "Finite simple undirected graphs. The order counts all vertices, including isolated ones.",
+        "evidence": {
+          "audit_sha256": "21dc08960d4e57cbaeceacc8404c5c1db0c128f08af22ab61f26f9376a555666",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dfddf34428e2b32f91aa9940a14d1526f8f269cd59660f37dd899195eb3f8529"
+        },
+        "nonvacuity": "A five-cycle is triangle-free and has an odd cycle. Its edge budget is one.",
+        "preparer": "site-publication-585c3fa8e3df5d053302eba2e42edfd7cea6e74e",
+        "reviewer": "site-review-967Ruz-ZiNVbjvFu9_GmW-N_-ol9eQlVJxq5lgQvStg",
+        "source_sha256": "be856fe0ecfcbfa3ad23e8d5a93d8877667ea9f3f4d1c2b0754da9c83a113a2c",
+        "target_digest": "40d27b8b32439d4938278ee599fbacde7adba098a13030187949d55c804ebffc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Open Problem Garden 46824, sole sentence under Conjecture",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the conjecture. His 1971 question treats graphs whose order is divisible by five. Erdős, Faudree, Pach and Spencer discuss arbitrary orders in their 1988 paper. For sufficiently large graphs, Balogh, Clemen and Lidický establish the conjectured bound in two ranges of edge density and a weaker bound at all densities.",
+        "revision": "585c3fa8e3df5d053302eba2e42edfd7cea6e74e",
+        "sha256": "be856fe0ecfcbfa3ad23e8d5a93d8877667ea9f3f4d1c2b0754da9c83a113a2c"
+      },
+      "state": "ready",
+      "target_digest": "40d27b8b32439d4938278ee599fbacde7adba098a13030187949d55c804ebffc"
     }
   }
 }
