@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex type is allowed; the order is then zero, there are no edges and the empty deletion set works.",
+      "clause": "graph",
+      "conclusion": "This clause only introduces the graph; the conclusion is supplied by the deletion and cycle clauses that follow.",
+      "definitions": "SimpleGraph is an irreflexive symmetric adjacency relation, exactly a simple undirected graph without loops or multiple edges.",
+      "dependencies": "Only Mathlib SimpleGraph and Fintype are used; the order is Fintype.card of the vertex type, counting isolated vertices.",
+      "hypotheses": "Finiteness comes from the Fintype instance; the source measures the graph by its order, so the graph is implicitly finite.",
+      "nonvacuity": "The five-cycle on five vertices is a valid instance with a nonempty edge set, so the quantifier ranges over real cases.",
+      "quantifiers": "The statement quantifies over every finite vertex type and every simple graph on it, matching the any simple graph reading of the source.",
+      "scope_and_credit": "Vertex types in the lowest universe already cover every finite graph up to isomorphism, as the Garden sentence intends.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs of order at most four are then bipartite, since an odd cycle needs five vertices, so the forced empty deletion set suffices.",
+      "clause": "triangle",
+      "conclusion": "The hypothesis forces every odd cycle to have length at least five, which is why five-cycle blow-ups are the extremal examples.",
+      "definitions": "Mathlib CliqueFree with three says no three-element vertex set is a clique, which is precisely having no triangle.",
+      "dependencies": "Mathlib SimpleGraph.CliqueFree with the natural number three; no decidability assumption is needed for the statement.",
+      "hypotheses": "This is the only hypothesis on the graph, the triangle-free assumption of the Garden sentence and of the 1988 paper.",
+      "nonvacuity": "Triangle-free graphs with odd cycles exist, for example the five-cycle and the Petersen graph, whose least deletion number is three.",
+      "quantifiers": "Clique-free at three forbids every set of three pairwise adjacent vertices, a universal condition over vertex triples.",
+      "scope_and_credit": "Without this hypothesis the bound fails: the complete graph on four vertices needs two deletions while the budget is zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is allowed, and it is the only possible choice when the square of the order is below twenty-five.",
+      "clause": "edge-set",
+      "conclusion": "Existence of such a set is the conclusion; the set need not be minimal or unique, exactly as in the source.",
+      "definitions": "It is a finite set of unordered pairs, a Finset of Sym2 of the vertex type, so each undirected edge is counted once.",
+      "dependencies": "Mathlib Finset, Sym2 and SimpleGraph.edgeSet, together with the coercion of a finite set of pairs to a set.",
+      "hypotheses": "The set must lie inside the edge set of the graph; this loses nothing because deleting a non-edge changes no graph.",
+      "nonvacuity": "The existential is not trivial: for the five-cycle the empty set fails, and exactly one edge must be chosen.",
+      "quantifiers": "The deletion set is existentially quantified after the graph is fixed, matching the phrase there is a set of edges in the source.",
+      "scope_and_credit": "Edges are deleted, not vertices, as in the source; an odd-cycle vertex transversal would be a different problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order five the budget is one edge, and at order nine it is three edges while the true maximum found there is two.",
+      "clause": "bound",
+      "conclusion": "For whole numbers this is equivalent to the real bound of the source, the square of the order divided by twenty-five.",
+      "definitions": "Twenty-five times the size of the set is at most the square of the order, computed in natural numbers without division.",
+      "dependencies": "Fintype.card and Finset.card with natural number multiplication and squaring; no real numbers are needed.",
+      "hypotheses": "No density or divisibility hypothesis is added; the 1988 passage on page 87 states the conjecture for every order.",
+      "nonvacuity": "Balanced five-cycle blow-ups attain the bound exactly, so the inequality is tight for every order divisible by five.",
+      "quantifiers": "The bound depends only on the order of the graph; there is no hidden constant, density condition or asymptotic error term.",
+      "scope_and_credit": "The 1971 form for orders divisible by five is equivalent, since a fivefold blow-up multiplies the deletion number by twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the empty set the reduced graph is the original graph, so an already bipartite input needs no deletion.",
+      "clause": "deletion",
+      "conclusion": "This clause fixes the graph in which the surviving cycles are examined by the cycle clause that follows.",
+      "definitions": "deleteEdges removes exactly the pairs in the set and keeps every vertex, which is the graph minus the chosen edges.",
+      "dependencies": "Mathlib SimpleGraph.deleteEdges and SimpleGraph.Walk on the reduced graph, imported from DeleteEdges and Paths.",
+      "hypotheses": "Only walks of the reduced graph are tested, so any cycle using a deleted edge is destroyed, as the source intends.",
+      "nonvacuity": "Closed walks exist in any graph with an edge, and a cycle exists whenever an odd cycle remains to be destroyed.",
+      "quantifiers": "The cycle condition ranges over every base vertex and every closed walk of the graph obtained after the deletion.",
+      "scope_and_credit": "Keeping every vertex matches the source; only edges are removed, so the order used in the bound is unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs without cycles satisfy the condition vacuously, which is correct because forests are bipartite.",
+      "clause": "cycles",
+      "conclusion": "All cycles even is equivalent to bipartite, since an odd closed walk contains an odd cycle and two-colourability means even closed walks.",
+      "definitions": "Walk.IsCycle is a closed nonempty trail whose support repeats only the start, so cycles are simple of length at least three.",
+      "dependencies": "Walk.IsCycle, Walk.length and Even on natural numbers; the Mathlib two-colourability lemma for closed walks supports the equivalence.",
+      "hypotheses": "No length or parity restriction is assumed on the cycles; evenness is asserted for every surviving cycle.",
+      "nonvacuity": "In the five-cycle without deletion the whole cycle has odd length five, so the condition genuinely fails there.",
+      "quantifiers": "Every cycle at every vertex must have even length, the universal reading of the phrase destroys every odd cycle.",
+      "scope_and_credit": "The Garden phrase destroys every odd cycle and the 1988 phrase made bipartite are both captured exactly by this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dfddf34428e2b32f91aa9940a14d1526f8f269cd59660f37dd899195eb3f8529",
+  "repository": "lean4human/L4H-20261222-125955-142E-EdgeDeletionBoundForTriangleFreeGraphs",
+  "reviewer_operation": "site-review-967Ruz-ZiNVbjvFu9_GmW-N_-ol9eQlVJxq5lgQvStg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the whole Conjecture sentence read with the 1988 statement: all finite simple graphs, the triangle-free hypothesis, a set of original edges, the size bound against the square of the order, deletion that keeps all vertices, and the absence of odd cycles afterwards. Every hypothesis and the conclusion of the Lean file belongs to exactly one clause.",
+  "source_digest": "be856fe0ecfcbfa3ad23e8d5a93d8877667ea9f3f4d1c2b0754da9c83a113a2c",
+  "target_id": "proposition"
+}
