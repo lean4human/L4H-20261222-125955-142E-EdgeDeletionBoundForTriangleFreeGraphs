@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-125955-142E-EdgeDeletionBoundForTriangleFreeGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "40d27b8b32439d4938278ee599fbacde7adba098a13030187949d55c804ebffc",
+      "source": {
+        "revision": "585c3fa8e3df5d053302eba2e42edfd7cea6e74e",
+        "path": "README.md",
+        "sha256": "be856fe0ecfcbfa3ad23e8d5a93d8877667ea9f3f4d1c2b0754da9c83a113a2c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Open Problem Garden 46824, sole sentence under Conjecture",
+        "prior_credit": "Paul Erdős proposed the conjecture. His 1971 question treats graphs whose order is divisible by five. Erdős, Faudree, Pach and Spencer discuss arbitrary orders in their 1988 paper. For sufficiently large graphs, Balogh, Clemen and Lidický establish the conjectured bound in two ranges of edge density and a weaker bound at all densities."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph with $n$ vertices and no triangle. There is a set $F\\subseteq E(G)$ with $25|F|\\le n^2$ such that every cycle of $G-F$ has even length.",
+          "title": "Deleting edges to destroy every odd cycle in a triangle-free graph",
+          "value": "Balanced blow-ups of a five-cycle attain the proposed bound. The conjecture asks whether any triangle-free graph of the same order can require more deletions."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n$ 个顶点且不含三角形的有限简单无向图。存在边集 $F\\subseteq E(G)$，满足 $25|F|\\le n^2$，且 $G-F$ 中每个圈的长度都是偶数。",
+          "title": "无三角形图中消去所有奇圈需要删多少条边",
+          "value": "把五边形的每个顶点换成等大的独立集，并在相邻两组之间连上所有边，就能达到猜想中的界。同样多的顶点能否组成一张需要删更多边的无三角形图？"
+        }
+      }
+    }
+  }
 }
